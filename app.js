@@ -598,7 +598,7 @@ function saveEnquiry(items) {
 }
 function enquiryMessage() {
   const items=getEnquiry();
-  return "Hello GADTECH, I would like to enquire about:\\n"+items.map(item=>"- "+item.name+" ("+money(item.price)+")").join("\\n");
+  return "Hello GADTECH, I would like to enquire about:\n"+items.map(item=>"- "+item.name+" ("+money(item.price)+")").join("\n");
 }
 function renderEnquiryPanel() {
   document.querySelector("#enquiry-panel")?.remove();
