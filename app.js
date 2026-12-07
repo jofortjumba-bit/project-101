@@ -134,7 +134,7 @@ const contactPanel=()=>`<div class="contact-panel">
 </a>
 <a href="#contact">
 <small>Email</small>
-<strong>Email setup pending</strong>
+<strong>jofortjumba@gmail.com</strong>
 </a>
 <div>
 <small>Visit</small>
@@ -403,7 +403,7 @@ function support() {
   </details>
   <details>
   <summary>How can I reach the team?</summary>
-  <p>Call +254 751 460 579 or email Email setup pending.</p>
+  <p>Call +254 751 460 579 or email jofortjumba@gmail.com.</p>
   </details>
   </div>
   </section>`
@@ -420,9 +420,9 @@ function contact() {
   <small>Call us</small>
   <strong>+254 751 460 579</strong>
   </a>
-  <a href="#contact">
+  <a href="mailto:jofortjumba@gmail.com">
   <small>Email</small>
-  <strong>Email setup pending</strong>
+  <strong>jofortjumba@gmail.com</strong>
   </a>
   </div>
   </div>
@@ -443,7 +443,7 @@ function contact() {
   <label for="contact-message">Your message</label>
   <textarea id="contact-message" required rows="4" placeholder="Tell us a little about what you need"></textarea>
   <button class="button" type="submit">Prepare email ↗</button>
-  <p class="form-note">Email delivery is not configured yet. Copy the prepared message and send it using a confirmed contact channel.</p>
+  <p class="form-note">This form opens your email app with your message ready to send.</p>
   </form>
   </div>
   </section>`
@@ -639,12 +639,8 @@ e=> {
     }
     message.setCustomValidity("");
     const v=id=>document.querySelector(id).value.trim();
-    const prepared=`Hello GADTECH,\n\n${v("#contact-message")}\n\nName: ${v("#contact-name")}\nEmail: ${v("#contact-email")}\nTopic: ${v("#contact-topic")}`;
-    if(navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(prepared).then(()=>toast("Message copied. Send it using a confirmed GADTECH contact channel.")).catch(()=>toast("Copy failed. Please select and copy your message."));
-    } else {
-      toast("Clipboard unavailable. Please select and copy your message.");
-    }
+    const body=encodeURIComponent(`Hello GADTECH,\n\n${v("#contact-message")}\n\nName: ${v("#contact-name")}\nEmail: ${v("#contact-email")}\nTopic: ${v("#contact-topic")}`);
+    location.href=`mailto:jofortjumba@gmail.com?subject=${encodeURIComponent("Website enquiry: "+v("#contact-topic"))}&body=${body}`;
   }
   if(e.target.id==="auth-form") {
     e.preventDefault();toast("Account services are not connected in this preview")
