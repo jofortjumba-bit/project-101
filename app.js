@@ -125,16 +125,16 @@ const contactPanel=()=>`<div class="contact-panel">
 <span class="eyebrow">We're easy to reach</span>
 <h2>Let's find the right tech for you.</h2>
 <p>Have a product, service or connectivity question? Talk to Gad Tech Solution in Nakuru.</p>
-<a class="button button-cyan" href="mailto:info@gadtechsolution.com">Email the team ↗</a>
+<a class="button button-cyan" href="#contact">Use the contact form ↗</a>
 </div>
 <div class="contact-details">
 <a href="tel:+254751460579">
 <small>Call us</small>
 <strong>+254 751 460 579</strong>
 </a>
-<a href="mailto:info@gadtechsolution.com">
+<a href="#contact">
 <small>Email</small>
-<strong>info@gadtechsolution.com</strong>
+<strong>Email setup pending</strong>
 </a>
 <div>
 <small>Visit</small>
@@ -371,9 +371,9 @@ function support() {
   </article>
   <article class="info-card">
   <span class="icon-box">✉</span>
-  <h3>Send an email</h3>
+  <h3>Contact the team</h3>
   <p>Share a few details and we'll follow up.</p>
-  <a class="text-link" href="mailto:info@gadtechsolution.com">Email Gad Tech ↗</a>
+  <a class="text-link" href="#contact">Use contact form ↗</a>
   </article>
   <article class="info-card">
   <span class="icon-box">⌖</span>
@@ -403,7 +403,7 @@ function support() {
   </details>
   <details>
   <summary>How can I reach the team?</summary>
-  <p>Call +254 751 460 579 or email info@gadtechsolution.com.</p>
+  <p>Call +254 751 460 579 or email Email setup pending.</p>
   </details>
   </div>
   </section>`
@@ -420,9 +420,9 @@ function contact() {
   <small>Call us</small>
   <strong>+254 751 460 579</strong>
   </a>
-  <a href="mailto:info@gadtechsolution.com">
+  <a href="#contact">
   <small>Email</small>
-  <strong>info@gadtechsolution.com</strong>
+  <strong>Email setup pending</strong>
   </a>
   </div>
   </div>
@@ -443,7 +443,7 @@ function contact() {
   <label for="contact-message">Your message</label>
   <textarea id="contact-message" required rows="4" placeholder="Tell us a little about what you need"></textarea>
   <button class="button" type="submit">Prepare email ↗</button>
-  <p class="form-note">This form opens your email app. It does not send data to a server.</p>
+  <p class="form-note">Email delivery is not configured yet. Copy the prepared message and send it using a confirmed contact channel.</p>
   </form>
   </div>
   </section>`
@@ -638,9 +638,13 @@ e=> {
       return;
     }
     message.setCustomValidity("");
-    const v=id=>document.querySelector(id).value.trim(),
-    body=encodeURIComponent(`Hello GADTECH,\n\n${v("#contact-message")}\n\nName: ${v("#contact-name")}\nEmail: ${v("#contact-email")}\nTopic: ${v("#contact-topic")}`);
-    location.href=`mailto:info@gadtechsolution.com?subject=${encodeURIComponent("Website enquiry: "+v("#contact-topic"))}&body=${body}`
+    const v=id=>document.querySelector(id).value.trim();
+    const prepared=`Hello GADTECH,\n\n${v("#contact-message")}\n\nName: ${v("#contact-name")}\nEmail: ${v("#contact-email")}\nTopic: ${v("#contact-topic")}`;
+    if(navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(prepared).then(()=>toast("Message copied. Send it using a confirmed GADTECH contact channel.")).catch(()=>toast("Copy failed. Please select and copy your message."));
+    } else {
+      toast("Clipboard unavailable. Please select and copy your message.");
+    }
   }
   if(e.target.id==="auth-form") {
     e.preventDefault();toast("Account services are not connected in this preview")
