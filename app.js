@@ -125,16 +125,16 @@ const contactPanel=()=>`<div class="contact-panel">
 <span class="eyebrow">We're easy to reach</span>
 <h2>Let's find the right tech for you.</h2>
 <p>Have a product, service or connectivity question? Talk to Gad Tech Solution in Nakuru.</p>
-<a class="button button-cyan" href="mailto:info@gadtechsolution.com">Email the team ↗</a>
+<a class="button button-cyan" href="#contact">Use the contact form ↗</a>
 </div>
 <div class="contact-details">
 <a href="tel:+254751460579">
 <small>Call us</small>
 <strong>+254 751 460 579</strong>
 </a>
-<a href="mailto:info@gadtechsolution.com">
+<a href="#contact">
 <small>Email</small>
-<strong>info@gadtechsolution.com</strong>
+<strong>Email setup pending</strong>
 </a>
 <div>
 <small>Visit</small>
@@ -264,9 +264,7 @@ function shop() {
   <div class="search-row">
   <div class="search-box">
   <input id="product-search" type="search" placeholder="Search products" aria-label="Search products">
-  </div>${["All","Smartphones","Laptops","Audio","Wearables"].map((x,i)=>`<button class="filter-button ${i===0?"active":""}" data-filter="${x}">$ {
-    x
-  }
+  </div>${["All","Smartphones","Laptops","Audio","Wearables"].map((x,i)=>`<button class="filter-button ${i===0?"active":""}" data-filter="${x}">${x}
   </button>`).join("")}</div>
   <div class="product-grid" id="products">${products.map(productCard).join("")}</div>
   <p class="notice" style="margin-top:20px">Prices shown are guide prices where provided. Confirm the latest price and stock with Gad Tech Solution before ordering.</p>
@@ -321,15 +319,9 @@ function network() {
 }
 function portfolio() {
   return `${pageHero("Our portfolio","Local technology work, shaped around people.","A look at the kinds of device, connectivity and product guidance conversations we support.")}<section class="section wrap">
-  <div class="project-grid">${projects.map(p=>`<article class="project-card"><img loading="lazy" src="${p[2]}" alt="${p[0]}"><div class="card-body"><span class="pill">$ {
-    p[1]
-  }
-  </span><h3>$ {
-    p[0]
-  }
-  </h3><p>$ {
-    p[3]
-  }
+  <div class="project-grid">${projects.map(p=>`<article class="project-card"><img loading="lazy" src="${p[2]}" alt="${p[0]}"><div class="card-body"><span class="pill">${p[1]}
+  </span><h3>${p[0]}
+  </h3><p>${p[3]}
   </p><a class="text-link" href="#contact">Discuss a similar project ↗</a></div></article>`).join("")}</div>
   <p class="notice" style="margin-top:20px">These examples illustrate the kinds of work we support. Ask the team about current projects and capabilities.</p>
   </section>`
@@ -379,9 +371,9 @@ function support() {
   </article>
   <article class="info-card">
   <span class="icon-box">✉</span>
-  <h3>Send an email</h3>
+  <h3>Contact the team</h3>
   <p>Share a few details and we'll follow up.</p>
-  <a class="text-link" href="mailto:info@gadtechsolution.com">Email Gad Tech ↗</a>
+  <a class="text-link" href="#contact">Use contact form ↗</a>
   </article>
   <article class="info-card">
   <span class="icon-box">⌖</span>
@@ -411,7 +403,7 @@ function support() {
   </details>
   <details>
   <summary>How can I reach the team?</summary>
-  <p>Call +254 751 460 579 or email info@gadtechsolution.com.</p>
+  <p>Call +254 751 460 579 or email Email setup pending.</p>
   </details>
   </div>
   </section>`
@@ -428,9 +420,9 @@ function contact() {
   <small>Call us</small>
   <strong>+254 751 460 579</strong>
   </a>
-  <a href="mailto:info@gadtechsolution.com">
+  <a href="#contact">
   <small>Email</small>
-  <strong>info@gadtechsolution.com</strong>
+  <strong>Email setup pending</strong>
   </a>
   </div>
   </div>
@@ -449,10 +441,9 @@ function contact() {
   <option>Other</option>
   </select>
   <label for="contact-message">Your message</label>
-  <textarea id="contact-message" required rows="4" placeholder="Tell us a little about what you need">
-  </textarea>
+  <textarea id="contact-message" required rows="4" placeholder="Tell us a little about what you need"></textarea>
   <button class="button" type="submit">Prepare email ↗</button>
-  <p class="form-note">This form opens your email app. It does not send data to a server.</p>
+  <p class="form-note">Email delivery is not configured yet. Copy the prepared message and send it using a confirmed contact channel.</p>
   </form>
   </div>
   </section>`
@@ -540,6 +531,7 @@ function render() {
     register:()=>auth(true)
   };
   app.innerHTML=page==="product"?productDetail(id):page==="service"?serviceDetail(id):(views[page]||notFound)();
+  renderEnquiryPanel();
   document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",
   a.dataset.nav===page));
   document.querySelector(".main-nav").classList.remove("open");
@@ -567,17 +559,26 @@ document.addEventListener("click",
 e=> {
   const add=e.target.closest("[data-add]");if(add) {
     const p=products.find(x=>x.id===add.dataset.add);if(p) {
-      let cart=[];try {
-        cart=JSON.parse(localStorage.getItem("gadtech-enquiry")||"[]")
-      } catch {
-      }
-      cart.push(p);try {
-        localStorage.setItem("gadtech-enquiry",
-        JSON.stringify(cart))
-      } catch {
-      }
+      const cart=getEnquiry();
+      if(!cart.some(item=>item.id===p.id)) cart.push(p);
+      saveEnquiry(cart);
+      renderEnquiryPanel();
       toast(`${p.name} added to your enquiry list`)
     }
+  }
+  const remove=e.target.closest("[data-remove-enquiry]");
+  if(remove) {
+    saveEnquiry(getEnquiry().filter(item=>item.id!==remove.dataset.removeEnquiry));
+    renderEnquiryPanel();
+  }
+  if(e.target.closest("[data-clear-enquiry]")) {
+    saveEnquiry([]);
+    renderEnquiryPanel();
+  }
+  if(e.target.closest("[data-copy-enquiry]")) {
+    const message=enquiryMessage();
+    if(navigator.clipboard?.writeText) navigator.clipboard.writeText(message).then(()=>toast("Enquiry copied. Paste it into WhatsApp or email.")).catch(()=>toast("Copy failed. Try selecting the enquiry text."));
+    else toast("Clipboard is unavailable in this browser.");
   }
   const filter=e.target.closest("[data-filter]");if(filter) {
     document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",
@@ -585,6 +586,28 @@ e=> {
     document.querySelector("#product-search")?.value||"")
   }
 });
+function getEnquiry() {
+  try {
+    const saved=JSON.parse(localStorage.getItem("gadtech-enquiry")||"[]");
+    return Array.isArray(saved)?saved.filter(item=>item&&item.id):[];
+  } catch { return []; }
+}
+function saveEnquiry(items) {
+  try { localStorage.setItem("gadtech-enquiry",JSON.stringify(items)); }
+  catch { toast("Could not save the enquiry list in this browser."); }
+}
+function enquiryMessage() {
+  const items=getEnquiry();
+  return "Hello GADTECH, I would like to enquire about:\n"+items.map(item=>"- "+item.name+" ("+money(item.price)+")").join("\n");
+}
+function renderEnquiryPanel() {
+  document.querySelector("#enquiry-panel")?.remove();
+  const items=getEnquiry(), panel=document.createElement("section");
+  panel.id="enquiry-panel";
+  panel.className="enquiry-panel wrap";
+  panel.innerHTML=`<div class="enquiry-heading"><div><span class="eyebrow">Your saved items</span><h2>Enquiry list <span class="enquiry-count">(${items.length})</span></h2></div>${items.length?'<button class="button button-line button-small" type="button" data-clear-enquiry>Clear list</button>':""}</div>${items.length?`<ul class="enquiry-items">${items.map(item=>`<li><span><strong>${item.name}</strong><small>${money(item.price)}</small></span><button class="text-link" type="button" data-remove-enquiry="${item.id}" aria-label="Remove ${item.name}">Remove</button></li>`).join("")}</ul><div class="enquiry-actions"><button class="button button-dark" type="button" data-copy-enquiry>Copy enquiry details</button><p class="form-note">Copy the list, then paste it into your preferred messaging app. No order or payment is placed here.</p></div>`:'<p class="form-note">Items you add from the shop will appear here.</p>'}`;
+  app.append(panel);
+}
 function updateProducts(category,
 q) {
   const box=document.querySelector("#products");
@@ -606,13 +629,28 @@ e=> {
 document.addEventListener("submit",
 e=> {
   if(e.target.id==="contact-form") {
-    e.preventDefault();const v=id=>document.querySelector(id).value.trim(),
-    body=encodeURIComponent(`Hello Gad Tech Solution,\n\n${v("#contact-message")}\n\nName: ${v("#contact-name")}\nEmail: ${v("#contact-email")}\nTopic: ${v("#contact-topic")}`);location.href=`mailto:info@gadtechsolution.com?subject=${encodeURIComponent("Website enquiry: "+v("#contact-topic"))}&body=${body}`
+    e.preventDefault();
+    const message=document.querySelector("#contact-message");
+    if(!message.value.trim()) {
+      message.setCustomValidity("Please enter a message before continuing.");
+      message.reportValidity();
+      message.focus();
+      return;
+    }
+    message.setCustomValidity("");
+    const v=id=>document.querySelector(id).value.trim();
+    const prepared=`Hello GADTECH,\n\n${v("#contact-message")}\n\nName: ${v("#contact-name")}\nEmail: ${v("#contact-email")}\nTopic: ${v("#contact-topic")}`;
+    if(navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(prepared).then(()=>toast("Message copied. Send it using a confirmed GADTECH contact channel.")).catch(()=>toast("Copy failed. Please select and copy your message."));
+    } else {
+      toast("Clipboard unavailable. Please select and copy your message.");
+    }
   }
   if(e.target.id==="auth-form") {
     e.preventDefault();toast("Account services are not connected in this preview")
   }
 });
+document.addEventListener("input",e=>{ if(e.target.id==="contact-message") e.target.setCustomValidity(""); });
 window.addEventListener("hashchange",
 render);
 render();

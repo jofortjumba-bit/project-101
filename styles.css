@@ -1088,3 +1088,17 @@ button,input,textarea,select
   }
 }
 
+
+
+/* Enquiry list */
+.enquiry-panel { margin:0 auto 64px; padding:25px; border:1px solid var(--line); border-radius:18px; background:#fff; }
+.enquiry-heading,.enquiry-items li,.enquiry-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.enquiry-heading h2 { margin:5px 0 0; }
+.enquiry-count { color:var(--muted); font-size:.9rem; }
+.enquiry-items { list-style:none; padding:0; margin:18px 0; }
+.enquiry-items li { padding:13px 0; border-top:1px solid var(--line); }
+.enquiry-items li span,.enquiry-items li small { display:block; }
+.enquiry-items li small { color:var(--muted); margin-top:3px; }
+.enquiry-actions { align-items:flex-start; flex-wrap:wrap; }
+.enquiry-actions .form-note { margin:8px 0; }
+@media(max-width:540px) { .enquiry-panel { padding:18px; margin-bottom:42px; } .enquiry-heading { align-items:flex-start; } .enquiry-actions { flex-direction:column; } }
